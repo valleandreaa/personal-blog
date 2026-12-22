@@ -229,7 +229,7 @@ a { text-decoration: none; }
   text-transform: uppercase;
 }
 .reading-view { width: min(760px, 100%); }
-.reading-header { padding: 90px 0 70px; border-bottom: 1px solid var(--ink); }
+.reading-header { padding: 90px 0 70px; }
 .reading-meta {
   display: flex;
   justify-content: space-between;
@@ -250,7 +250,7 @@ a { text-decoration: none; }
   line-height: 1.7;
 }
 .article-body { padding: 70px 0 110px; }
-.article-body > p, .article-body > ol {
+.article-body > p, .article-body > ol, .article-body > ul {
   max-width: 650px;
   margin: 0 auto 28px;
   font: 400 18px/1.85 "Petrona", serif;
@@ -261,10 +261,22 @@ a { text-decoration: none; }
   margin: 70px auto 20px;
   font: 400 34px/1.15 "Petrona", serif;
 }
+.article-body h3 {
+  max-width: 650px;
+  margin: 46px auto 18px;
+  font: 500 21px/1.3 "Public Sans", sans-serif;
+}
+.article-body strong { font-weight: 600; }
+.article-body a {
+  color: var(--signal);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
 .formula {
   margin: 45px 0;
   padding: 36px 16px;
-  border-block: 1px solid var(--line);
+  background: color-mix(in srgb, var(--signal) 5%, transparent);
   text-align: center;
   font: italic 26px "Petrona", serif;
 }
@@ -284,10 +296,172 @@ a { text-decoration: none; }
   font: italic 28px/1.4 "Petrona", serif;
 }
 .article-body li { padding-left: 8px; margin-bottom: 8px; }
+.table-scroll {
+  margin: 38px 0 42px;
+  overflow-x: auto;
+}
+.article-body table {
+  width: 100%;
+  min-width: 580px;
+  border-collapse: collapse;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.article-body th,
+.article-body td {
+  padding: 14px 12px;
+  text-align: right;
+  vertical-align: top;
+}
+.article-body th {
+  color: var(--signal);
+  font: 9px/1.5 "Fragment Mono", monospace;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.article-body th:first-child,
+.article-body td:first-child { padding-left: 0; text-align: left; }
+.article-body th:last-child,
+.article-body td:last-child { padding-right: 0; }
+.article-body tbody tr:last-child td { border-bottom: 0; }
+.table-note {
+  margin-top: -26px !important;
+  color: var(--muted);
+  font: 9px/1.65 "Fragment Mono", monospace !important;
+}
+.compact-table table { min-width: 700px; }
+.formula-stack { display: grid; gap: 14px; }
+
+.causal-graph {
+  margin: 52px 0;
+  padding: 26px 0 0;
+}
+.dag-scroll { width: 100%; overflow-x: auto; }
+.dag-scroll svg { display: block; width: 100%; min-width: 620px; height: auto; }
+.dag-edges path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+  marker-end: url(#dag-arrow);
+}
+.dag-edges .dag-selection-edge {
+  stroke: #8a6d3b;
+  stroke-dasharray: 7 6;
+}
+.dag-edges marker path { fill: var(--ink); }
+.dag-node rect {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+.dag-node text {
+  fill: var(--ink);
+  font: 11px "Fragment Mono", monospace;
+  text-transform: uppercase;
+}
+.dag-environment rect { fill: #e8dfca; stroke: #8a6d3b; }
+.dag-treatment rect { fill: #d7ddd7; stroke: var(--signal); }
+.dag-outcome rect { fill: var(--signal); stroke: var(--signal); }
+.dag-outcome text { fill: var(--paper); }
+.dag-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 22px;
+  padding: 4px 0 20px;
+  color: var(--muted);
+  font: 9px/1.4 "Fragment Mono", monospace;
+}
+.dag-legend span { display: inline-flex; align-items: center; gap: 8px; }
+.dag-legend i { width: 22px; border-top: 2px solid var(--ink); }
+.dag-legend .dag-key-dashed { border-color: #8a6d3b; border-top-style: dashed; }
+.causal-graph figcaption {
+  color: var(--muted);
+  font: 9px/1.6 "Fragment Mono", monospace;
+}
+
+.code-snippet {
+  margin: 42px 0;
+  border: 1px solid #34342f;
+  background: var(--ink);
+  color: var(--paper);
+}
+.code-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 45px;
+  padding: 0 16px;
+  border-bottom: 1px solid #45453f;
+  color: #b7b6ac;
+  font: 9px "Fragment Mono", monospace;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.code-toolbar button {
+  padding: 7px 9px;
+  border: 1px solid #5b5b54;
+  background: transparent;
+  color: var(--paper);
+  font: inherit;
+  cursor: pointer;
+}
+.code-toolbar button:hover { border-color: var(--paper); }
+.article-body .code-snippet pre { margin: 0; padding: 22px 0; background: transparent; }
+.code-line { display: block; min-height: 1.8em; padding-right: 24px; }
+.line-number {
+  display: inline-block;
+  width: 48px;
+  margin-right: 18px;
+  color: #74746d;
+  text-align: right;
+  user-select: none;
+}
+.code-snippet figcaption,
+.article-plot figcaption {
+  padding: 13px 16px;
+  color: #aaa99f;
+  font: 9px/1.6 "Fragment Mono", monospace;
+}
+
+.article-plot { margin: 52px 0; padding: 26px 0 0; }
+.plot-heading h3 { margin: 0; font-size: 20px; }
+.plot-heading p {
+  max-width: 600px;
+  margin: 8px 0 22px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.plot-scroll { width: 100%; overflow-x: auto; }
+.plot-scroll svg { display: block; width: 100%; min-width: 620px; height: auto; }
+.plot-gridline { stroke: var(--line); stroke-width: 1; }
+.plot-axis { stroke: var(--ink); stroke-width: 1.2; }
+.plot-reference-line { stroke-width: 1.5; stroke-dasharray: 7 6; }
+.plot-tick,
+.plot-axis-label,
+.plot-reference-label,
+.plot-value {
+  fill: var(--muted);
+  font: 10px "Fragment Mono", monospace;
+}
+.plot-axis-label { text-transform: uppercase; }
+.plot-reference-label { font-size: 9px; }
+.plot-value { fill: var(--ink); font-size: 9px; }
+.plot-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  padding: 4px 0 22px;
+  color: var(--muted);
+  font: 9px/1.4 "Fragment Mono", monospace;
+}
+.plot-legend span { display: inline-flex; align-items: center; gap: 7px; }
+.plot-legend i { width: 16px; height: 3px; }
+.article-plot figcaption { padding-left: 0; color: var(--muted); }
+
 .references {
   margin-top: 80px;
   padding-top: 28px;
-  border-top: 1px solid var(--ink);
 }
 .references p:not(.label) {
   margin: 14px 0;
@@ -295,6 +469,15 @@ a { text-decoration: none; }
   font-size: 11px;
   line-height: 1.6;
 }
+.references ol {
+  margin: 22px 0 0;
+  padding-left: 23px;
+  list-style: decimal;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.65;
+}
+.references li { margin-bottom: 14px; padding-left: 5px; }
 
 footer {
   height: 110px;
@@ -350,8 +533,13 @@ footer a { display: inline-flex; align-items: center; gap: 7px; }
   .reading-meta span { text-align: right; }
   .reading-header h1 { margin-top: 35px; font-size: 52px; }
   .article-body { padding: 50px 0 80px; }
-  .article-body > p, .article-body > ol { font-size: 17px; }
+  .article-body > p, .article-body > ol, .article-body > ul { font-size: 17px; }
   .article-body .lead { font-size: 21px; }
   .article-body h2 { margin-top: 55px; font-size: 29px; }
+  .article-body h3 { margin-top: 38px; font-size: 19px; }
   .article-body blockquote { font-size: 24px; }
+  .formula { padding-inline: 8px; overflow-x: auto; font-size: 21px; }
+  .code-line { padding-right: 16px; }
+  .line-number { width: 35px; margin-right: 13px; }
+  .plot-scroll svg, .dag-scroll svg { width: 620px; }
 }

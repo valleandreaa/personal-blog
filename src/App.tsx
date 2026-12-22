@@ -1,3 +1,18 @@
+import { useState } from "react";
+import PlatformTrialControlsArticle from "./articles/PlatformTrialControlsArticle";
+
+const articles = [
+  {
+    slug: "causal-bayesian-knowledge-transfer-platform-trials",
+    title: "From Data Borrowing to Knowledge Transfer: Causal Bayesian Networks in Adaptive Platform Trials",
+    date: "22.12.26",
+    description:
+      "Can stable clinical relationships be transferred when historical and contemporary populations differ?",
+    tags: ["Bayesian statistics", "Platform trials", "Causality"],
+    number: "01",
+  },
+];
+
 const publications = [
   {
     number: "01",
@@ -53,6 +68,38 @@ function ArrowUpIcon() {
 }
 
 export default function App() {
+  const [openArticle, setOpenArticle] = useState<(typeof articles)[number] | null>(null);
+
+  if (openArticle) {
+    return (
+      <div className="page">
+        <header className="topbar">
+          <button className="article-back" onClick={() => setOpenArticle(null)}>← Index</button>
+          <span className="article-number">Note {openArticle.number}</span>
+        </header>
+        <main className="reading-view">
+          <article>
+            <header className="reading-header">
+              <div className="reading-meta">
+                <time>{openArticle.date}</time>
+                <span>{openArticle.tags.join(" / ")}</span>
+              </div>
+              <h1>{openArticle.title}</h1>
+              <p>{openArticle.description}</p>
+            </header>
+            <PlatformTrialControlsArticle />
+          </article>
+        </main>
+        <footer>
+          <p>© Andrea Valle</p>
+          <button className="article-back" onClick={() => setOpenArticle(null)}>
+            Back to index <ArrowUpIcon />
+          </button>
+        </footer>
+      </div>
+    );
+  }
+
   return (
     <div className="page">
       <header className="topbar">
@@ -102,6 +149,43 @@ export default function App() {
                 LinkedIn <ArrowUpRightIcon className="link-arrow" />
               </a>
             </div>
+          </div>
+        </section>
+
+        <section className="writing" aria-labelledby="writing-title">
+          <div className="writing-head">
+            <div>
+              <p className="label">Research notes</p>
+              <h2 id="writing-title">Writing</h2>
+            </div>
+            <span className="count">{String(articles.length).padStart(2, "0")} entry</span>
+          </div>
+
+          <div className="article-list public-article-list">
+            {articles.map((article) => (
+              <article className="article" key={article.slug}>
+                <div className="article-index">
+                  <span>{article.number}</span>
+                  <time>{article.date}</time>
+                </div>
+                <button
+                  className="article-link"
+                  onClick={() => {
+                    setOpenArticle(article);
+                    window.scrollTo(0, 0);
+                  }}
+                >
+                  <h3>{article.title}</h3>
+                  <p>{article.description}</p>
+                  <div className="article-foot">
+                    <div className="tags">
+                      {article.tags.map((tag) => <span key={tag}>{tag}</span>)}
+                    </div>
+                    <ArrowUpRightIcon className="arrow" />
+                  </div>
+                </button>
+              </article>
+            ))}
           </div>
         </section>
 
